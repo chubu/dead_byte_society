@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dead Byte Society | Pentesting Web &amp; Seguridad Ofensiva</title>
+  <meta name="description" content="Dead Byte Society — Consultoría boutique de pentesting web, auditoría de APIs y seguridad ofensiva manual. Cero falsos positivos. We make things interesting!">
+  <meta name="theme-color" content="#030503">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dead Byte Society | Pentesting Web & Seguridad Ofensiva">
+  <meta property="og:description" content="Auditorías web y APIs 100% manuales. Pruebas de concepto reproducibles y cero falsos positivos.">
+  <meta property="og:image" content="assets/images/raven-engraving.webp">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Oxanium:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Background atmosphere -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-hero" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-mid" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand-link" aria-label="Dead Byte Society - Inicio">
+        <img src="assets/images/wordmark.webp" alt="Dead Byte Society" class="brand-wordmark" width="210" height="62">
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#doctrina">Doctrina</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#dossiers">Dossiers</a>
+        <a href="#sociedad">Sociedad</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contacto" class="btn btn-outline-sm">[ INICIAR ALCANCE ]</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#servicios">01 // Servicios</a>
+      <a href="#doctrina">02 // Doctrina</a>
+      <a href="#metodologia">03 // Metodología</a>
+      <a href="#dossiers">04 // Dossiers</a>
+      <a href="#sociedad">05 // Sociedad</a>
+      <a href="#faq">06 // FAQ</a>
+      <a href="#contacto" class="mobile-cta">[ INICIAR ALCANCE ]</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="heroStatusPhrase">We make things interesting!</span>
+          </div>
+
+          <h1 class="hero-title hero-logo-title">
+            <img
+              src="assets/images/wordmark.webp"
+              alt="Dead Byte Society"
+              class="hero-wordmark"
+              width="900"
+              height="323"
+              fetchpriority="high"
+            >
+          </h1>
+
+          <p class="hero-lead">
+            Evaluamos tus aplicaciones web, APIs y lógica de negocio como lo hace un atacante real.
+            Auditorías 100% manuales, cadenas de explotación reproducibles y remediación directa con tu equipo.
+          </p>
+
+
+          <div class="hero-cta-row">
+            <a href="#contacto" class="btn btn-primary">
+              <span>SOLICITAR DIAGNÓSTICO</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#servicios" class="btn btn-ghost">
+              <span>VER SERVICIOS</span>
+              <span class="mono-count">[06]</span>
+            </a>
+          </div>
+
+          <div class="trust-strip" aria-label="Estándares de evaluación">
+            <span>OWASP /span>
+            <span class="sep" aria-hidden="true">//</span>
+            <span>ASVS v4.0</span>
+            <span class="sep" aria-hidden="true">//</span>
+            <span>API TOP 10</span>
+            <span class="sep" aria-hidden="true">//</span>
+            <span>NDA INCLUIDO</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hud-frame hero-hud">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <div class="hud-topbar">
+              <span class="hud-tag">
+                <span class="mini-dot" aria-hidden="true"></span>
+                RECON // RAVEN-NODE
+              </span>
+              <span class="hud-status">TLS 1.3 · ACTIVE</span>
+            </div>
+
+            <div class="patch-stage">
+              <div class="patch-halo" aria-hidden="true"></div>
+              <img
+                src="assets/images/raven-patch.webp"
+                alt="Emblema bordado del cuervo sobre terminal de Dead Byte Society"
+                class="hero-patch"
+                width="540"
+                height="960"
+                fetchpriority="high"
+              >
+            </div>
+
+            <!-- Interactive Terminal inspired by HackerForce & the raven artwork -->
+            <div class="terminal-card" id="heroTerminal">
+              <div class="terminal-bar">
+                <div class="term-dots" aria-hidden="true">
+                  <span class="dot red"></span>
+                  <span class="dot amber"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="term-title">deadbyte_session.sh</span>
+                <span class="term-meta">tty1 | UTF-8</span>
+              </div>
+              <div class="terminal-body" id="terminalOutput" aria-live="polite">
+                <p class="term-line dim">&gt; Birds aren&apos;t real. Neither are we</p>
+                <p class="term-line"><span class="ok">[ OK ]</span> Establishing secure connection...</p>
+                <p class="term-line"><span class="ok">[ OK ]</span> Loading web-exploit modules...</p>
+                <p class="term-line">user: <span class="hl">raven</span> &nbsp;|&nbsp; status: <span class="warn">UNKNOWN</span></p>
+                <p class="term-line term-cmd">
+                  <span class="prompt-user">root@raven:~$</span>
+                  <span id="typedCommand">scope --target web-app --mode manual</span><span class="cursor-block" aria-hidden="true"></span>
+                </p>
+              </div>
+              <div class="terminal-actions">
+                <span class="term-hint">Comandos:</span>
+                <button type="button" class="term-chip is-active" data-cmd="scope">scope</button>
+                <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+                <button type="button" class="term-chip" data-cmd="findings">findings</button>
+                <button type="button" class="term-chip" data-cmd="retest">retest</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE STRIP -->
+    <section class="evidence-section" aria-label="Indicadores operativos">
+      <div class="container">
+        <div class="evidence-grid reveal">
+          <div class="evidence-item">
+            <span class="ev-value">100%</span>
+            <span class="ev-label">Validación manual</span>
+            <span class="ev-sub">Sin reportes crudos de escáneres</span>
+          </div>
+          <div class="evidence-item">
+            <span class="ev-value">0</span>
+            <span class="ev-label">Falsos positivos</span>
+            <span class="ev-sub">Cada hallazgo incluye PoC verificada</span>
+          </div>
+          <div class="evidence-item">
+            <span class="ev-value">OWASP</span>
+            <span class="ev-label">WSTG &amp; API Top 10</span>
+            <span class="ev-sub">Cobertura alineada a ASVS v4.0</span>
+          </div>
+          <div class="evidence-item">
+            <span class="ev-value">RETEST</span>
+            <span class="ev-label">Cierre certificado</span>
+            <span class="ev-sub">Revalidación sin costo adicional</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">CAPACIDADES // OFFENSIVE WEB</p>
+          <h2 class="section-title"><span class="title-bar" aria-hidden="true"></span>SERVICIOS</h2>
+          <p class="section-desc">
+            Combinamos reconocimiento táctico con explotación manual exhaustiva sobre cada superficie web.
+            Eliminamos el ruido para que tu equipo corrija primero lo que realmente pone en riesgo el negocio.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar servicios de pentesting web">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+            [ TODOS // 06 ]
+          </button>
+          <button type="button" class="filter-pill" data-filter="web" role="tab" aria-selected="false">
+            [ 01 // WEB &amp; APPS ]
+          </button>
+          <button type="button" class="filter-pill" data-filter="api" role="tab" aria-selected="false">
+            [ 02 // APIs &amp; AUTH ]
+          </button>
+          <button type="button" class="filter-pill" data-filter="code" role="tab" aria-selected="false">
+            [ 03 // CÓDIGO &amp; EDGE ]
+          </button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- WEB-01 -->
+          <article class="service-card reveal" data-category="web" data-service="web-pentest" tabindex="0" role="button" aria-label="Ver alcance de Pentesting Web Black y Grey Box">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                  <path d="M8 21h8M12 17v4M7 8l3 2.5L7 13M13 13h4"></path>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">WEB-01</span>
+                <span class="cat-tag">PORTALES &amp; SAAS</span>
+              </div>
+            </div>
+            <h3>Pentesting Web Black / Grey Box</h3>
+            <p>
+              Auditoría ofensiva profunda sobre portales corporativos, plataformas SaaS, paneles administrativos y e-commerce antes y después de salir a producción.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- API-02 -->
+          <article class="service-card reveal" data-category="api" data-service="api-audit" tabindex="0" role="button" aria-label="Ver alcance de Auditoría de APIs REST, GraphQL y gRPC">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16M4 12h16M4 17h16"></path>
+                  <circle cx="8" cy="7" r="2" fill="currentColor"></circle>
+                  <circle cx="16" cy="12" r="2" fill="currentColor"></circle>
+                  <circle cx="10" cy="17" r="2" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">API-02</span>
+                <span class="cat-tag">REST · GRAPHQL · GRPC</span>
+              </div>
+            </div>
+            <h3>Auditoría de APIs &amp; Microservicios</h3>
+            <p>
+              Pruebas orientadas a OWASP API Top 10: BOLA/IDOR, asignación masiva, evasión de rate limiting, exposición excesiva de datos y abuso de endpoints no documentados.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- AUTH-03 -->
+          <article class="service-card reveal" data-category="api" data-service="auth-multitenant" tabindex="0" role="button" aria-label="Ver alcance de Autenticación, Sesiones y Multi-Tenant">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                  <circle cx="12" cy="16" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">AUTH-03</span>
+                <span class="cat-tag">IAM · OAUTH2 · SSO</span>
+              </div>
+            </div>
+            <h3>Autenticación, Sesiones &amp; Multi-Tenant</h3>
+            <p>
+              Detección de rutas hacia account takeover, fallos en JWT/OAuth2/SAML, bypass de MFA, escalación vertical/horizontal y fugas de aislamiento entre tenants.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- FLOW-04 -->
+          <article class="service-card reveal" data-category="web" data-service="business-logic" tabindex="0" role="button" aria-label="Ver alcance de Lógica de Negocio y Antifraude">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">FLOW-04</span>
+                <span class="cat-tag">PAGOS &amp; WORKFLOWS</span>
+              </div>
+            </div>
+            <h3>Lógica de Negocio &amp; Antifraude</h3>
+            <p>
+              Evaluación de flujos críticos que ningún escáner entiende: manipulación de precios/cupones, race conditions en billeteras, salteo de pasos y abuso de procesos.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- CODE-05 -->
+          <article class="service-card reveal" data-category="code" data-service="secure-code" tabindex="0" role="button" aria-label="Ver alcance de Revisión de Código Seguro White Box">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 6-6 6 6 6"></path>
+                  <path d="m16 6 6 6-6 6"></path>
+                  <path d="m14 4-4 16"></path>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">CODE-05</span>
+                <span class="cat-tag">WHITE BOX &amp; SAST MANUAL</span>
+              </div>
+            </div>
+            <h3>Revisión de Código Seguro</h3>
+            <p>
+              Análisis manual asistido de repositorios (Node.js, Python, Go, PHP, Java, .NET) para ubicar inyecciones, SSRF, deserialización insegura y secretos expuestos.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+
+          <!-- EDGE-06 -->
+          <article class="service-card reveal" data-category="code" data-service="edge-surface" tabindex="0" role="button" aria-label="Ver alcance de Superficie Web Externa y Hardening">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20"></path>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div class="service-meta">
+                <span class="code-badge">EDGE-06</span>
+                <span class="cat-tag">EXPOSICIÓN &amp; HEADERS</span>
+              </div>
+            </div>
+            <h3>Superficie Externa &amp; Hardening Web</h3>
+            <p>
+              Mapeo de subdominios, shadow APIs, paneles olvidados, sub-domain takeover, políticas CORS/CSP, TLS y validación real de reglas en tu WAF o CDN.
+            </p>
+            <div class="service-foot">
+              <span>Conocer alcance &rarr;</span>
+              <span class="round-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 5 7 7-7 7"></path></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTER-DOCTRINE + OWL PATCH -->
+    <section class="section section-alt" id="doctrina">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="section-kicker">DOCTRINA // ZERO NOISE</p>
+          <h2 class="section-title">El pentesting web no necesita más atajos.</h2>
+          <p class="section-desc">
+            La mayoría de los reportes del mercado reciclan salidas de escáneres.
+            Nosotros miramos cada endpoint, parámetro y flujo con criterio ofensivo real.
+          </p>
+        </div>
+
+        <div class="doctrine-grid">
+          <div class="doctrine-col reveal">
+            <div class="col-label bad">[ ✕ LO QUE NO HACEMOS ]</div>
+
+            <div class="doc-card bad">
+              <span class="doc-index">01</span>
+              <div>
+                <h3>Escáneres en piloto automático</h3>
+                <p>No te vendemos el PDF exportado de una herramienta automática lleno de alertas informativas sin contexto.</p>
+              </div>
+            </div>
+
+            <div class="doc-card bad">
+              <span class="doc-index">02</span>
+              <div>
+                <h3>Checklists recicladas</h3>
+                <p>Cada aplicación tiene reglas de negocio distintas. Un checklist genérico no frena un fraude lógico ni un tenant escape.</p>
+              </div>
+            </div>
+
+            <div class="doc-card bad">
+              <span class="doc-index">03</span>
+              <div>
+                <h3>Hallazgos sin reproducción</h3>
+                <p>Nada de teorías vagas. Si no podemos demostrar el impacto real contra tu entorno, no inflamos el informe.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doctrine-center reveal">
+            <div class="owl-stage">
+              <div class="radar-ring r1" aria-hidden="true"></div>
+              <div class="radar-ring r2" aria-hidden="true"></div>
+              <div class="owl-halo" aria-hidden="true"></div>
+              <img
+                src="assets/images/owl-patch.webp"
+                alt="Emblema bordado del búho nocturno de Dead Byte Society"
+                class="owl-patch"
+                width="480"
+                height="620"
+                loading="lazy"
+              >
+              <div class="owl-caption">
+                <span class="mini-dot" aria-hidden="true"></span>
+                NOCTURNAL RECON // MANUAL FIRST
+              </div>
+            </div>
+          </div>
+
+          <div class="doctrine-col reveal">
+            <div class="col-label good">[ ✓ CÓMO OPERAMOS ]</div>
+
+            <div class="doc-card good">
+              <span class="doc-index">01</span>
+              <div>
+                <h3>Cadenas de explotación reales</h3>
+                <p>Combinamos vulnerabilidades menores para probar hasta dónde llega un atacante auténtico dentro de tu app.</p>
+              </div>
+            </div>
+
+            <div class="doc-card good">
+              <span class="doc-index">02</span>
+              <div>
+                <h3>PoCs listas para ingeniería</h3>
+                <p>Peticiones HTTP exactas, payload, evidencia visual y pasos de remediación claros para el equipo de desarrollo.</p>
+              </div>
+            </div>
+
+            <div class="doc-card good">
+              <span class="doc-index">03</span>
+              <div>
+                <h3>Trato directo sin intermediarios</h3>
+                <p>Hablás directamente con el operador que ejecutó el test, desde el kickoff hasta el retest final certificado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="section" id="metodologia">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">METODOLOGÍA // TESTING FRAMEWORK</p>
+          <h2 class="section-title"><span class="title-bar" aria-hidden="true"></span>METODOLOGÍA DE EVALUACIÓN</h2>
+          <p class="section-desc">
+            Un ciclo claro, controlado y compatible con entornos productivos o staging.
+            Reglas de enfrentamiento explícitas y confidencialidad garantizada bajo NDA.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-card reveal">
+            <div class="method-head">
+              <span class="step-num">01 // PLAN</span>
+              <span class="step-badge">[ ROE &amp; NDA ]</span>
+            </div>
+            <h3>Definir alcance</h3>
+            <p>
+              Relevamos dominios, APIs, roles de usuario y objetivos críticos. Acordamos ventanas horarias y canales directos para cero interrupción operativa.
+            </p>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-head">
+              <span class="step-num">02 // RECON</span>
+              <span class="step-badge">[ MAPPING &amp; ARQ ]</span>
+            </div>
+            <h3>Mapear superficie</h3>
+            <p>
+              Enumeramos endpoints, parámetros, autenticación, subdominios y flujos de negocio para entender cómo respira la aplicación antes de atacar.
+            </p>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-head">
+              <span class="step-num">03 // EXPLOIT</span>
+              <span class="step-badge">[ MANUAL POCs ]</span>
+            </div>
+            <h3>Validar impacto</h3>
+            <p>
+              Ejecutamos pruebas ofensivas controladas buscando accesos indebidos, inyecciones, abusos lógicos y cadenas de explotación reproducibles.
+            </p>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-head">
+              <span class="step-num">04 // REPORT</span>
+              <span class="step-badge">[ RETEST FREE ]</span>
+            </div>
+            <h3>Corregir y certificar</h3>
+            <p>
+              Entregamos informe ejecutivo + técnico con prioridad real y soluciones paso a paso. Al aplicar parches, revalidamos cada fallo sin costo extra.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED DOSSIERS / CASE STUDIES -->
+    <section class="section section-alt" id="dossiers">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">INTELIGENCIA // ESCENARIOS ANONIMIZADOS</p>
+          <h2 class="section-title"><span class="title-bar" aria-hidden="true"></span>DOSSIERS DE OPERACIÓN</h2>
+          <p class="section-desc">
+            Ejemplos representativos de cadenas reales que solemos descubrir en auditorías web y de APIs.
+            Todos los datos identificatorios han sido anonimizados.
+          </p>
+        </div>
+
+        <div class="dossier-grid">
+          <article class="dossier-card reveal" data-dossier="fintech-api" tabindex="0" role="button" aria-label="Leer dossier DBS-OP-01 Fintech API">
+            <div class="dossier-top">
+              <span class="code-badge">DBS-OP-01</span>
+              <span class="sev-badge critical">CVSS 9.1 · CRÍTICO</span>
+            </div>
+            <p class="dossier-sector">FINTECH &amp; BILLETERA VIRTUAL · API REST</p>
+            <h3>Account Takeover vía BOLA y JWT débil</h3>
+            <p class="dossier-summary">
+              Combinación de enumeración predecible en recuperación de cuenta y validación laxa de firma en refresh tokens permitió operar cuentas de terceros.
+            </p>
+            <div class="dossier-tags">
+              <span>API1:2023 BOLA</span>
+              <span>JWT</span>
+              <span>ATO</span>
+            </div>
+            <div class="dossier-foot">
+              <span>Leer dossier técnico</span>
+              <span>&rarr;</span>
+            </div>
+          </article>
+
+          <article class="dossier-card reveal" data-dossier="saas-graphql" tabindex="0" role="button" aria-label="Leer dossier DBS-OP-02 SaaS Multi-Tenant">
+            <div class="dossier-top">
+              <span class="code-badge">DBS-OP-02</span>
+              <span class="sev-badge high">CVSS 8.6 · ALTO</span>
+            </div>
+            <p class="dossier-sector">PLATAFORMA B2B SAAS · GRAPHQL</p>
+            <h3>Aislamiento roto entre tenants</h3>
+            <p class="dossier-summary">
+              Una mutación de asignación masiva sin whitelist junto a un resolver sin verificación de organización expuso reportes confidenciales de otras empresas.
+            </p>
+            <div class="dossier-tags">
+              <span>GraphQL</span>
+              <span>Mass Assignment</span>
+              <span>Multi-Tenant</span>
+            </div>
+            <div class="dossier-foot">
+              <span>Leer dossier técnico</span>
+              <span>&rarr;</span>
+            </div>
+          </article>
+
+          <article class="dossier-card reveal" data-dossier="ecommerce-race" tabindex="0" role="button" aria-label="Leer dossier DBS-OP-03 E-Commerce Checkout">
+            <div class="dossier-top">
+              <span class="code-badge">DBS-OP-03</span>
+              <span class="sev-badge critical">CVSS 9.3 · CRÍTICO</span>
+            </div>
+            <p class="dossier-sector">E-COMMERCE · LÓGICA DE NEGOCIO</p>
+            <h3>Race condition en cupones y SSRF en factura</h3>
+            <p class="dossier-summary">
+              Peticiones concurrentes multiplicaron saldo de crédito interno mientras el generador PDF permitió alcanzar metadatos del entorno cloud.
+            </p>
+            <div class="dossier-tags">
+              <span>Race Condition</span>
+              <span>SSRF</span>
+              <span>Payments</span>
+            </div>
+            <div class="dossier-foot">
+              <span>Leer dossier técnico</span>
+              <span>&rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / SOCIETY & BRAND EMBLEMS -->
+    <section class="section" id="sociedad">
+      <div class="container">
+        <div class="society-grid">
+          <div class="society-media reveal">
+            <div class="engraving-frame">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <img
+                src="assets/images/raven-engraving.webp"
+                alt="Ilustración oficial de Dead Byte Society: cuervo sobre terminal retro"
+                class="engraving-img"
+                width="600"
+                height="860"
+                loading="lazy"
+              >
+            </div>
+          </div>
+
+          <div class="society-copy reveal">
+            <p class="section-kicker">QUIÉNES SOMOS</p>
+            <h2 class="section-title"><span class="title-bar" aria-hidden="true"></span>DEAD BYTE SOCIETY</h2>
+            <p class="society-lead">
+              Somos una firma dedicada exclusivamente a romper aplicaciones web y APIs antes de que el riesgo escale a incidente.
+            </p>
+            <p class="society-body">
+              Nacimos bajo una premisa simple: la seguridad web real se hace con curiosidad técnica, horas de análisis manual y respeto absoluto por el código de nuestros clientes.
+            </p>
+
+            <ul class="society-points">
+              <li>
+                <span class="pt-icon" aria-hidden="true">&gt;</span>
+                <span><strong>Especialización total:</strong> web apps, APIs, autenticación, lógica de negocio y revisión de código.</span>
+              </li>
+              <li>
+                <span class="pt-icon" aria-hidden="true">&gt;</span>
+                <span><strong>Confidencialidad estricta:</strong> NDA bilateral desde el primer contacto y borrado seguro de evidencias post-cierre.</span>
+              </li>
+              <li>
+                <span class="pt-icon" aria-hidden="true">&gt;</span>
+                <span><strong>Visión práctica:</strong> informes claros tanto para el CISO como para el desarrollador que abre el pull request.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head center reveal">
+          <p class="section-kicker">PREGUNTAS FRECUENTES // BRIEFING</p>
+          <h2 class="section-title">¿Dudas antes de iniciar?</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span>01 // ¿Conviene Black Box, Grey Box o White Box?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Para la mayoría de las plataformas web y SaaS recomendamos <strong>Grey Box</strong> (credenciales de prueba por rol y mapa básico de endpoints): maximiza el tiempo invertido en encontrar fallos profundos de autorización y lógica de negocio. <strong>Black Box</strong> simula un atacante externo sin contexto, y <strong>White Box</strong> suma acceso al repositorio para mayor cobertura.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>02 // ¿Las pruebas pueden afectar a producción?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Siempre que exista un entorno de <strong>staging/pre-producción</strong> equivalente, operamos allí para evitar impactos. Si el test se realiza en producción, definimos reglas claras de enfrentamiento (sin DoS, sin borrado destructivo de datos reales y utilizando cuentas de prueba dedicadas).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>03 // ¿Cuánto tiempo lleva un pentest web?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Una aplicación o API focalizada suele requerir entre <strong>1 y 2 semanas</strong> de evaluación manual y entrega de informe. Plataformas multi-tenant extensas o ecosistemas con varios microservicios se estiman según cantidad de roles, endpoints y flujos críticos.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>04 // ¿El informe sirve para auditorías o clientes enterprise?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Sí. Entregamos dos capas: un <strong>resumen ejecutivo</strong> con postura de riesgo y carta de atestación opcional para terceros/clientes, y un <strong>anexo técnico detallado</strong> con severidad CVSS v3.1, mapeo OWASP, PoC reproducible y guía de remediación.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>05 // ¿Cómo funciona el retest de vulnerabilidades?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              Una vez que tu equipo corrige los hallazgos, disponés de una ventana de <strong>revalidación </strong> para confirmar que cada vulnerabilidad quedó efectivamente mitigada y actualizar el estado del informe a cerrado.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURE TRANSMISSION CHANNEL (CONTACT) -->
+    <section class="section" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>OPERADORES DISPONIBLES</span>
+          </div>
+
+          <h2 class="contact-title">
+            Inicia una<br>
+            <span class="accent-text">Evaluación Web.</span>
+          </h2>
+
+          <p class="contact-lead">
+            Hablá directo con operadores de seguridad ofensiva.
+          </p>
+
+          <p class="contact-sub">
+            Contanos brevemente sobre tu aplicación, cantidad aproximada de endpoints o roles y tu fecha objetivo. Respondemos con una propuesta de alcance clara bajo confidencialidad.
+          </p>
+
+          <div class="direct-channels">
+            <div class="channel-row">
+              <span class="ch-label">CANAL DIRECTO //</span>
+              <button type="button" class="copy-btn" data-copy="ops@deadbytesociety.com">
+                ops@deadbytesociety.com
+                <span class="copy-tag">COPIAR</span>
+              </button>
+            </div>
+            <div class="channel-row">
+              <span class="ch-label">PGP FINGERPRINT //</span>
+              <button type="button" class="copy-btn mono-sm" data-copy="4A9D 7E1C 0B22 F810 D3E1 9C44 8B71 2A05 E611 0F3D">
+                4A9D 7E1C ... 0F3D
+                <span class="copy-tag">COPIAR</span>
+              </button>
+            </div>
+          </div>
+
+          </p>
+        </div>
+
+        <div class="contact-form-wrap reveal">
+          <div class="hud-frame form-hud">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+
+            <div class="form-topbar">
+              <span>// SECURE TRANSMISSION CHANNEL</span>
+              <span class="classified-badge">[ CONFIDENCIAL ] <span class="tls-text">TLS 1.3</span></span>
+            </div>
+
+            <!--
+              Formulario conectado a Formspree (sitio estático sin backend propio).
+              El email de destino real (ej. ops@deadbytesociety.com) se configura
+              EXCLUSIVAMENTE en el panel de Formspree vinculado al Form ID,
+              por lo que no queda expuesto en el código fuente del cliente.
+              Reemplaza YOUR_FORM_ID en action="" y en FORMSPREE_ENDPOINT (app.js).
+            -->
+            <form
+              id="contactForm"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST"
+              accept-charset="UTF-8"
+              novalidate
+            >
+              <!-- Honeypot anti-bot: invisible para humanos y lectores de pantalla -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="websiteUrl">Dejar este campo vacío</label>
+                <input
+                  type="text"
+                  id="websiteUrl"
+                  name="_gotcha"
+                  tabindex="-1"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fullName">01 // NOMBRE Y APELLIDO *</label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Ej. Martín González"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                    aria-describedby="err-fullName"
+                    aria-invalid="false"
+                  >
+                  <span class="field-error" id="err-fullName" role="alert" hidden></span>
+                </div>
+                <div class="field">
+                  <label for="company">02 // EMPRESA / ORGANIZACIÓN *</label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    placeholder="Ej. AcmeTech S.A."
+                    autocomplete="organization"
+                    minlength="2"
+                    maxlength="120"
+                    required
+                    aria-describedby="err-company"
+                    aria-invalid="false"
+                  >
+                  <span class="field-error" id="err-company" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="email">03 // EMAIL *</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="nombre@empresa.com"
+                    autocomplete="email"
+                    inputmode="email"
+                    maxlength="254"
+                    required
+                    aria-describedby="err-email"
+                    aria-invalid="false"
+                  >
+                  <span class="field-error" id="err-email" role="alert" hidden></span>
+                </div>
+                <div class="field">
+                  <label for="serviceSelect">04 // SERVICIO DE INTERÉS</label>
+                  <select
+                    id="serviceSelect"
+                    name="service"
+                    aria-describedby="err-serviceSelect"
+                    aria-invalid="false"
+                  >
+                    <option value="Pentesting Web Black / Grey Box" selected>WEB-01 // Pentesting Web</option>
+                    <option value="Auditoría de APIs & Microservicios">API-02 // Auditoría de APIs</option>
+                    <option value="Autenticación, Sesiones & Multi-Tenant">AUTH-03 // Auth &amp; Multi-Tenant</option>
+                    <option value="Lógica de Negocio & Antifraude">FLOW-04 // Lógica de Negocio</option>
+                    <option value="Revisión de Código Seguro">CODE-05 // Código Seguro</option>
+                    <option value="Superficie Externa & Hardening Web">EDGE-06 // Superficie Externa</option>
+                  </select>
+                  <span class="field-error" id="err-serviceSelect" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="scopeDetails">05 // ALCANCE PRELIMINAR O CONSULTA *</label>
+                <textarea
+                  id="scopeDetails"
+                  name="scopeDetails"
+                  rows="4"
+                  placeholder="Indicá tipo de app (SaaS, API, e-commerce), cantidad aprox. de dominios/endpoints, modalidad deseada (Black/Grey/White Box) o fechas estimadas..."
+                  minlength="10"
+                  maxlength="2000"
+                  required
+                  aria-describedby="err-scopeDetails"
+                  aria-invalid="false"
+                ></textarea>
+                <span class="field-error" id="err-scopeDetails" role="alert" hidden></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="submitBtn" aria-busy="false">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label" id="submitBtnLabel">TRANSMITIR SOLICITUD</span>
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/wordmark.webp" alt="Dead Byte Society" class="footer-wordmark" width="180" height="53" loading="lazy">
+        <p class="footer-motto">&gt; We make things interesting! &lt;/&gt;</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#doctrina">Doctrina</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#dossiers">Dossiers</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <div class="footer-meta">
+        <span>&copy; 2026 Dead Byte Society. Todos los derechos reservados.</span>
+        <span class="footer-sec">Pentesting Web &amp; Seguridad Ofensiva // No Noise.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SERVICE SCOPE MODAL -->
+  <div class="modal-backdrop" id="serviceModal" hidden role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+    <div class="modal-panel">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ventana">&times;</button>
+
+      <div class="modal-head">
+        <span class="code-badge" id="serviceModalCode">WEB-01</span>
+        <span class="cat-tag" id="serviceModalCat">PORTALES &amp; SAAS</span>
+      </div>
+      <h3 class="modal-title" id="serviceModalTitle">Título del servicio</h3>
+      <p class="modal-desc" id="serviceModalDesc"></p>
+
+      <div class="modal-columns">
+        <div>
+          <h4>// VECTORES EVALUADOS</h4>
+          <ul id="serviceModalVectors"></ul>
+        </div>
+        <div>
+          <h4>// ENTREGABLES</h4>
+          <ul id="serviceModalDeliverables"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer-meta">
+        <span id="serviceModalDuration">Duración típica: 1–2 semanas</span>
+        <button type="button" class="btn btn-primary" id="serviceModalCta">
+          <span>SOLICITAR ESTE ALCANCE</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOSSIER MODAL -->
+  <div class="modal-backdrop" id="dossierModal" hidden role="dialog" aria-modal="true" aria-labelledby="dossierModalTitle">
+    <div class="modal-panel">
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+      <button type="button" class="modal-close" data-close-modal aria-label="Cerrar dossier">&times;</button>
+
+      <div class="modal-head">
+        <span class="code-badge" id="dossierModalCode">DBS-OP-01</span>
+        <span class="sev-badge critical" id="dossierModalSev">CVSS 9.1</span>
+      </div>
+      <p class="dossier-sector" id="dossierModalSector"></p>
+      <h3 class="modal-title" id="dossierModalTitle">Dossier</h3>
+      <p class="modal-desc" id="dossierModalOverview"></p>
+
+      <div class="dossier-block">
+        <h4>// CADENA DE EXPLOTACIÓN</h4>
+        <ol id="dossierModalChain"></ol>
+      </div>
+
+      <div class="dossier-block">
+        <h4>// REMEDIACIÓN IMPLEMENTADA</h4>
+        <ul id="dossierModalFix"></ul>
+      </div>
+
+      <div class="modal-footer-meta">
+        <span class="muted-note">Escenario técnico anonimizado de referencia.</span>
+        <a href="#contacto" class="btn btn-outline-sm" data-close-modal>[ EVALUAR MI APP ]</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
